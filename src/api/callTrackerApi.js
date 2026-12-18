@@ -118,7 +118,9 @@ export const callTrackerApi = {
     const { data, error } = await supabase
       .from('call_trackers')
       .select('*')
-      .order('timestamp_ms', { ascending: true });
+      // id tiebreaker keeps page boundaries stable when two calls share a timestamp
+      .order('timestamp_ms', { ascending: true })
+      .order('id', { ascending: true });
 
     if (error) {
       console.error('Error fetching call trackers from Supabase:', error);
